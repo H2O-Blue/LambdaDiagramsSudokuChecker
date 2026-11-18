@@ -62,9 +62,7 @@ REBRC :=
         (λg. g 77 78 79 87 88 89 97 98 99)
     )
 MARK := 
-  λn a.
-    a
-    (
+  λn.
       n
         (λa b c d e f g h i x. x T b c d e f g h i)
         (λa b c d e f g h i x. x a T c d e f g h i)
@@ -75,10 +73,9 @@ MARK :=
         (λa b c d e f g h i x. x a b c d e f T h i)
         (λa b c d e f g h i x. x a b c d e f g T i)
         (λa b c d e f g h i x. x a b c d e f g h T)
-    )
 :set no-normalize-defs
 Y := λf. (λx. x x) (λx. f (x x))
-VALID_ROW := λx. Y (λr a b. isE (a 1) (b AND9) (r (λx. ta a x E) (MARK (a 1) b))) x (λa. a F F F F F F F F F)
+VALID_ROW := λx. Y (λr a b. isE (a 1) (b AND9) (r (λx. ta a x E) (b (MARK (a 1))))) x (λa. a F F F F F F F F F)
 VALID_ROWS := λa. MAP VALID_ROW a AND9
 CHECKER := λa. AND3 (VALID_ROWS a) (VALID_ROWS (RERCCR a)) (VALID_ROWS (REBRC a))
 :set normalize-defs
@@ -131,13 +128,13 @@ Make a sudoku checker
   - AND9: a 9-input AND gate.
   - AND3: a 3-input AND gate.
   - ta: tail function.
-  - MARK: mark the bth element of a (the 9-tuple full of F) by turning it into a T
+  - MARK: mark the bth element of a (the 9-tuple full of F) by applying conv to it
   - MAP: function that applies a function to every tuple of that function.
   - isE: checks if whether the input is E rather than 1-9
   - CCTN: Concatenates the sudoku into a tuple with 81 elements
   - RERCCR: Reorder them to make every column a row (r,c) -> (c,r)
   - REBRC: Reorder them to make every box a row
-  - MAP: map every element of the 9-tuple to the function. tuple(map(j, a)) in Python idk
+  - MAP: map every element of the 9-tuple to the function. map(j, a)
   - VALID_ROW: recursively get the first element of a tuple of 9 elements,
     run that through the mark and then transforming the tuple
     (a,b,c,d,e,f,g,h,i) → (b,c,d,e,f,g,h,i,E)
@@ -151,8 +148,9 @@ notes:
     without frying your computer, type in ":set max-steps 0", hit enter and then enter in the thing you 
     want to see.
   - Also, if you want to like CHECK example_sudoku_ you should:
-    + Type in "CHECKE example_sudoku" or 2 or 3 at the end, and yes the missing R is intentional
-      move your cursor to where the R is supposed to be and type in R.
+    + Type in "CHECKE" and yes the missing R is intentional
+    + Type in the rest, " example_sudoku"
+    + move your cursor to where the R is supposed to be and type in R.
     + Or, type "#CHECKER example_sudoku" and then remove the #.
   - You might need to crank those settings up a little
 *#
